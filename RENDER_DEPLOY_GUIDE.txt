@@ -1,0 +1,39 @@
+TASK MANAGER - RENDER DEPLOYMENT
+
+This project is configured for Render's free Docker web service.
+
+DEPLOY STEPS
+1. Create/sign in to GitHub: https://github.com
+2. Create a new repository named task-manager (Public or Private).
+3. Upload all files and folders from this project ZIP to the repository root:
+   - app.py
+   - Dockerfile
+   - requirements.txt
+   - render.yaml
+   - templates/
+   - static/
+   - .dockerignore
+   - README.md
+   - compose.yaml (optional; for local Docker Compose)
+4. Open https://dashboard.render.com/
+5. Choose New + > Blueprint (recommended, because this project includes render.yaml).
+6. Connect GitHub and select the task-manager repository.
+7. Render reads render.yaml. Review the service and select the Free plan if asked.
+8. Click Apply / Deploy Blueprint.
+9. Wait for the build and deploy to finish. Open the generated *.onrender.com URL.
+10. Test the app and visit /health to check the health endpoint.
+
+ALTERNATIVE
+Choose New > Web Service, connect the repository, select Docker as the runtime,
+choose Free, and set Health Check Path to /health. The Dockerfile reads Render's
+PORT environment variable.
+
+IMPORTANT DATA LIMITATION
+The app stores tasks in SQLite at /data/tasks.db. Render free web services do not
+support persistent disks. The SQLite file can be lost when the service restarts,
+is redeployed, or is moved to another instance. This setup is suitable for a demo,
+not for reliable long-term task storage. For persistent data, use a paid persistent
+disk or migrate the app to a managed database.
+
+The ZIP itself cannot be selected directly by Render as a source. Upload its
+contents to a GitHub repository first, then connect that repository to Render.

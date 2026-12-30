@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: task-manager
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_PATH
+        value: /data/tasks.db
+      - key: SECRET_KEY
+        generateValue: true
